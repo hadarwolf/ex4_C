@@ -30,6 +30,7 @@ const matrix_dims bias_dims[] = {{128, 1},
 
 // Insert MlpNetwork class here...
 class MlpNetwork{
+public:
     MlpNetwork(const Matrix weights[], const Matrix biases[]);
     digit operator()(const Matrix& input) const;
 
