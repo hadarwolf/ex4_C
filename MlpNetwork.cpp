@@ -21,7 +21,7 @@ MlpNetwork::MlpNetwork(const Matrix weights[], const Matrix biases[]) {
     }
 }
 
-digit MlpNetwork::operator()(const Matrix& input) const {
+digit MlpNetwork::operator()(Matrix& input) const {
     Matrix output = input;
     for (int i = 0; i < MLP_SIZE - 1; ++i) {
         output = (_weights[i] * output) + _biases[i];
