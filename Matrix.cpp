@@ -34,7 +34,7 @@ int Matrix::get_cols() const {
     return _col;
 }
 
-void Matrix::transpose(){
+Matrix& Matrix::transpose() {
     // Allocate memory for the transposed matrix
     float* transp_vec = new float[_col * _row];
 
@@ -53,6 +53,7 @@ void Matrix::transpose(){
 
     // Assign transposed matrix to vec
     vec = transp_vec;
+    return *this;
 }
 
 Matrix& Matrix::vectorize(){
@@ -61,7 +62,7 @@ Matrix& Matrix::vectorize(){
        return *this;
 }
 // Function to print matrix values
-void Matrix::plain_print() const {
+Matrix& Matrix::plain_print() const {
     for (int i = 0; i < _row * _col; ++i) {
         if (i % _col == 0 && i != 0) {
             std::cout << std::endl;
@@ -69,13 +70,14 @@ void Matrix::plain_print() const {
         std::cout << vec[i] << " ";
     }
     std::cout << std::endl; // Ensure the final line ends correctly
+    return const_cast<Matrix &>(*this);
 }
 
 Matrix Matrix::dot(const Matrix& other) const{
         // Check if dimensions match
         if (_row != other._row || _col != other._col) {
-            throw std::invalid_argument("Matrices must have the same dimensions"
-                                        " for dot product.");
+            throw std::invalid_argument("Matrices must have the same "
+                                        "dimensions for dot product.");
         }
 
         // Create a result matrix with the same dimensions
@@ -118,7 +120,8 @@ Matrix Matrix::rref() const {
         }
         // Swap rows i and r
         for (int j = 0; j < _col; ++j) {
-            std::swap(result.vec[r * _col + j], result.vec[i * _col + j]);
+            std::swap(result.vec[r * _col + j], result.vec[i * _col + j
+                                        ]);
         }
         // Normalize row r
         float lv = result.vec[r * _col + lead];

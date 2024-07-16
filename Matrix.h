@@ -24,9 +24,9 @@ class Matrix{
         ~Matrix();
         int get_rows()const;
         int get_cols()const;
-        void transpose();
+        Matrix& transpose();
         Matrix& vectorize();
-        void plain_print() const;
+        Matrix& plain_print() const;
         Matrix dot(const Matrix& other) const;
         float norm() const;
         Matrix rref() const;
@@ -40,7 +40,8 @@ class Matrix{
         friend Matrix operator*(float c , const Matrix& m);
         float& operator()(int row, int col);
         float& operator[](int indx);
-        friend std::ostream& operator<<(std::ostream& os, const Matrix& matrix);
+        friend std::ostream& operator<<(std::ostream& os, const Matrix& matrix
+                                                                        );
         friend std::istream& operator>>(std::istream& is, Matrix& matrix);
 };
 
