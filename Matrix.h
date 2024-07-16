@@ -33,7 +33,7 @@ class Matrix{
         int argmax() const ;
         float sum() const ;
         Matrix& operator+=(const Matrix& other);
-        Matrix operator+(const Matrix& other) const;
+        friend Matrix operator+(const Matrix& a , const Matrix& b);
         Matrix& operator=(const Matrix& other);
         friend Matrix operator*(const Matrix& a, const Matrix& b);
         Matrix operator*(float c) const;

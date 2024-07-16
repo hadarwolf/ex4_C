@@ -5,7 +5,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace Activation {
+namespace activation {
     Matrix relu(Matrix& m) {
         Matrix result(m.get_rows(), m.get_cols());
         for (int i = 0; i < m.get_rows() * m.get_cols(); ++i) {

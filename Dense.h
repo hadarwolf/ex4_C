@@ -3,10 +3,10 @@
 #define DENSE_H
 
 #include "Activation.h"
-
+#include <functional>
 // Insert Dense class here...
 
-namespace Activation {
+namespace activation {
     Matrix relu( Matrix& m);
     Matrix softmax(Matrix& m);
 }

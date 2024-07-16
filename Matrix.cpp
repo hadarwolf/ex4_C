@@ -4,14 +4,16 @@
 #include "Matrix.h"
 #include <iostream>
 #include <stdexcept>
-
+#include <cmath>
+#define ZERO_FLOAT 0.0f
+#define ABS 0.001
 Matrix::Matrix(int rows, int cols):_row(rows), _col(cols){
-    vec = new float[_row*_col]{0.0f};
+    vec = new float[_row*_col]{ZERO_FLOAT};
 }
 
 
 Matrix::Matrix() : _row(1), _col(1) {
-    vec = new float[1]{0.0f};
+    vec = new float[1]{ZERO_FLOAT};
 }
 
 Matrix::Matrix(const Matrix& m):_row(m._row), _col(m._col){
@@ -87,7 +89,7 @@ Matrix Matrix::dot(const Matrix& other) const{
 }
 
 float Matrix::norm() const {
-    float sum = 0.0f;
+    float sum = ZERO_FLOAT;
     for (int i = 0; i < _row * _col; ++i) {
         sum += vec[i] * vec[i];
     }
@@ -103,7 +105,7 @@ Matrix Matrix::rref() const {
             return result;
         }
         int i = r;
-        while (std::abs(result.vec[i * _col + lead]) < 0.001) {
+        while (std::abs(result.vec[i * _col + lead]) < ABS) {
             ++i;
             if (i == _row) {
                 i = r;
@@ -148,7 +150,7 @@ int Matrix::argmax() const {
 }
 
 float Matrix::sum() const{
-    float sum = 0.0f;
+    float sum = ZERO_FLOAT;
     for (int i = 1; i < _row * _col; ++i){
         sum += vec[i];
     }
@@ -175,7 +177,7 @@ Matrix& Matrix::operator+=(const Matrix& other) {
 // + operator for matrix addition (non-member function)
 Matrix operator+(const Matrix& a, const Matrix& b) {
     // Check if dimensions match
-    if (a.get_rows() != b.get_rows() || a.get_cols() != get_cols()) {
+    if (a.get_rows() != b.get_rows() || a.get_cols() != b.get_cols()) {
         throw std::invalid_argument("Matrix dimensions must match "
                                     "for addition.");
     }
@@ -238,7 +240,7 @@ Matrix Matrix::operator*(float c) const {
 
     // Perform element-wise addition
     for (int i = 0; i < _row*_col; ++i) {
-        result.vec[i] = m.vec[i] * c;
+        result.vec[i] = vec[i] * c;
     }
 
     return result;
@@ -274,7 +276,7 @@ float& Matrix::operator()(int row, int col) {
 }
 
 // Output operator for easy printing of matrices
-std::ostream& operator<<(std::ostream& os, const Matrix& matrix) {
+std::ostream& operator<<(std::ostream& os, Matrix& matrix) {
     for (int i = 0; i < matrix.get_rows(); ++i) {
         for (int j = 0; j < matrix.get_cols(); ++j) {
             os << matrix(i, j) << " ";

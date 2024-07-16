@@ -7,7 +7,7 @@
 
 // Insert Activation namespace here...
 
-namespace Activation {
+namespace activation {
     Matrix relu(Matrix& m);
     Matrix softmax(Matrix& m);
 }
