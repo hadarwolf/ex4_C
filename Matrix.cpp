@@ -278,17 +278,26 @@ float& Matrix::operator()(int row, int col) {
     }
     return vec[row * _col + col];
 }
-
 // Output operator for easy printing of matrices
-std::ostream& operator<<(std::ostream& os, Matrix& matrix) {
-    for (int i = 0; i < matrix.get_rows(); ++i) {
-        for (int j = 0; j < matrix.get_cols(); ++j) {
-            os << matrix(i, j) << " ";
+std::ostream& operator<<(std::ostream& os, const Matrix& matrix) {
+    for (int i = 0; i < matrix._row; ++i) {
+        for (int j = 0; j < matrix._col; ++j) {
+            os << matrix.vec[i * matrix._col + j] << " ";
         }
         os << std::endl;
     }
     return os;
 }
+// Output operator for easy printing of matrices
+//std::ostream& operator<<(std::ostream& os, const Matrix& matrix) {
+//    for (int i = 0; i < matrix.get_rows(); ++i) {
+//        for (int j = 0; j < matrix.get_cols(); ++j) {
+//            os << matrix(i, j) << " ";
+//        }
+//        os << std::endl;
+//    }
+//    return os;
+//}
 
 // Input streaming operator>>
 std::istream& operator>>(std::istream& is, Matrix& matrix) {
