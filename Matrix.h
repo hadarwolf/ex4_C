@@ -35,7 +35,8 @@ class Matrix{
         Matrix& operator+=(const Matrix& other);
         friend Matrix operator+(const Matrix& a , const Matrix& b);
         Matrix& operator=(const Matrix& other);
-        friend Matrix operator*(const Matrix& a, const Matrix& b);
+//        friend Matrix operator*(const Matrix& a, const Matrix& b);
+        Matrix operator*(const Matrix &rhs) const;
         Matrix operator*(float c) const;
         friend Matrix operator*(float c , const Matrix& m);
         float& operator()(int row, int col);
