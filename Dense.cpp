@@ -9,8 +9,7 @@
 #include "Dense.h"
 
 // Constructor
-Dense::Dense(const Matrix& weights, const Matrix& bias, std::function<Matrix
-            (Matrix&)> activation)
+Dense::Dense(const Matrix& weights, const Matrix& bias,af activation)
         : _weights(weights), _bias(bias), _activation(activation) {}
 
 // Getters
@@ -22,7 +21,7 @@ Matrix Dense::get_bias() const {
     return _bias;
 }
 
-std::function<Matrix(Matrix&)> Dense::get_activation() const {
+af Dense::get_activation() const {
     return _activation;
 }
 

@@ -6,7 +6,7 @@
 #include "Matrix.h"
 
 // Insert Activation namespace here...
-
+typedef Matrix (*af)(Matrix&);
 namespace activation {
     Matrix relu(Matrix& m);
     Matrix softmax(Matrix& m);

@@ -15,16 +15,15 @@ class Dense {
 private:
     Matrix _weights;
     Matrix _bias;
-    std::function<Matrix(Matrix&)> _activation;
+    af _activation;
 
 public:
-    Dense(const Matrix& weights, const Matrix& bias, std::function<Matrix
-    (Matrix&)> activation);
+    Dense(const Matrix& weights, const Matrix& bias, af activation);
 
     // Getters
     Matrix get_weights() const;
     Matrix get_bias() const;
-    std::function<Matrix(Matrix&)> get_activation() const;
+    af get_activation() const;
 
     // Operator to apply the layer on the input
     Matrix operator()(const Matrix& input) const;
