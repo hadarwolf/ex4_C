@@ -30,7 +30,7 @@ digit MlpNetwork::operator()(Matrix& input) const {
 
     // Apply the final layer separately
     output = (_weights[MLP_SIZE - 1] * output) + _biases[MLP_SIZE - 1];
-    output = activation::softmax(output); // Softmax for the output layer
+    output= activation::softmax(output); // Softmax for the output layer
 
     // Find the digit with the highest probability
     digit result;
