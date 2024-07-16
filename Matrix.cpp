@@ -74,7 +74,8 @@ void Matrix::plain_print() const {
 Matrix Matrix::dot(const Matrix& other) const{
         // Check if dimensions match
         if (_row != other._row || _col != other._col) {
-            throw std::invalid_argument("Matrices must have the same dimensions for dot product.");
+            throw std::invalid_argument("Matrices must have the same dimensions"
+                                        " for dot product.");
         }
 
         // Create a result matrix with the same dimensions

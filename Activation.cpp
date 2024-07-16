@@ -4,12 +4,13 @@
 #include "Activation.h"
 #include <algorithm>
 #include <cmath>
+#define ZERO_FLOAT 0.0f
 
 namespace activation {
     Matrix relu(Matrix& m) {
         Matrix result(m.get_rows(), m.get_cols());
         for (int i = 0; i < m.get_rows() * m.get_cols(); ++i) {
-            result[i] = std::max(0.0f, m[i]);
+            result[i] = std::max(ZERO_FLOAT, m[i]);
         }
         return result;
     }
@@ -26,7 +27,7 @@ namespace activation {
             }
 
             // Compute the exponentials and the sum of exponentials
-            float sum = 0.0f;
+            float sum = ZERO_FLOAT;
             for (int j = 0; j < m.get_cols(); ++j) {
                 result(i, j) = std::exp(m(i, j) -
                                         max_val);
