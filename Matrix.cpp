@@ -270,6 +270,14 @@ float& Matrix::operator[](int indx){
     return vec[indx];
 }
 
+float Matrix::operator[](int k) const
+ {
+ if(k<0 || k>=_row*_col)
+ {
+ throw std::exception();
+ }
+ return vec[k];
+
 
 // Access operator for element access and modification
 float& Matrix::operator()(int row, int col) {
