@@ -39,6 +39,7 @@ class Matrix{
         Matrix operator*(float c) const;
         friend Matrix operator*(float c , const Matrix& m);
         float& operator()(int row, int col);
+        float operator()(int i, int j) const;
         float& operator[](int indx);
         friend std::ostream& operator<<(std::ostream& os, const Matrix& matrix
                                                                         );
