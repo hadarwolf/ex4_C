@@ -6,10 +6,10 @@
 #include <functional>
 // Insert Dense class here...
 
-namespace activation {
-    Matrix relu( Matrix& m);
-    Matrix softmax(Matrix& m);
-}
+//namespace activation {
+//    Matrix relu( const Matrix& m);
+//    Matrix softmax(const Matrix& m);
+//}
 
 class Dense {
 private:

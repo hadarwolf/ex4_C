@@ -7,7 +7,7 @@
 #define ZERO_FLOAT 0.0f
 
 namespace activation {
-    Matrix relu(Matrix& m) {
+    Matrix relu(const Matrix& m) {
         Matrix result(m.get_rows(), m.get_cols());
         for (int i = 0; i < m.get_rows() * m.get_cols(); ++i) {
             result[i] = std::max(ZERO_FLOAT, m[i]);
@@ -15,7 +15,7 @@ namespace activation {
         return result;
     }
 
-    Matrix softmax(Matrix& m) {
+    Matrix softmax(const Matrix& m) {
         Matrix result(m.get_rows(), m.get_cols());
         for (int i = 0; i < m.get_rows(); ++i) {
             // Find the max value in the row for numerical stability

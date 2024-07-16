@@ -218,45 +218,45 @@ Matrix& Matrix::operator=(const Matrix& other) {
     return *this;
 }
 
-Matrix Matrix::operator*(const Matrix &rhs) const
- {
-     if(_col != rhs._row)
-     {
-     throw std::exception();
-     }
-     Matrix new_mat(_row, rhs._col);
-     for (int r=0; r<_row; ++r)
-     {
-        for (int c=0; c<rhs._col; ++c)
-        {
-        new_mat.vec[r*_row +c] = 0;
-            for (int i=0; i<_col; ++i)
-            {
-            new_mat.vec[r*_row +c] += vec[r*_row +i] * rhs.vec[r*_row +c];
-        }
-     }
-     }
-     return new_mat;
- }
+//Matrix Matrix::operator*(const Matrix &rhs) const
+// {
+//     if(_col != rhs._row)
+//     {
+//     throw std::exception();
+//     }
+//     Matrix new_mat(_row, rhs._col);
+//     for (int r=0; r<_row; ++r)
+//     {
+//        for (int c=0; c<rhs._col; ++c)
+//        {
+//        new_mat.vec[r*_row +c] = 0;
+//            for (int i=0; i<_col; ++i)
+//            {
+//            new_mat.vec[r*_row +c] += vec[r*_row +i] * rhs.vec[r*_row +c];
+//        }
+//     }
+//     }
+//     return new_mat;
+// }
 //
-////* operator multiply matrix a*b
-//Matrix operator*(const Matrix& a, const Matrix& b) {
-//    // Check if dimensions match
-//    if (a.get_rows() != b.get_rows() || a.get_cols() != b.get_cols()) {
-//        throw std::invalid_argument("Matrix dimensions must match "
-//                                    "for addition.");
-//    }
-//
-//    // Create a new matrix to store the result
-//    Matrix result(a.get_rows(), a.get_cols());
-//
-//    // Perform element-wise addition
-//    for (int i = 0; i < result.get_rows() * result.get_cols(); ++i) {
-//        result.vec[i] = a.vec[i] * b.vec[i];
-//    }
-//
-//    return result;
-//}
+//* operator multiply matrix a*b
+Matrix operator*(const Matrix& a, const Matrix& b) {
+    // Check if dimensions match
+    if ( b.get_rows() != a.get_cols() ) {
+        throw std::invalid_argument("Matrix dimensions must match "
+                                    "for addition.");
+    }
+
+    // Create a new matrix to store the result
+    Matrix result(a.get_rows(), b.get_cols());
+
+    // Perform element-wise addition
+    for (int i = 0; i < result.get_rows() * result.get_cols(); ++i) {
+        result.vec[i] = a.vec[i] * b.vec[i];
+    }
+
+    return result;
+}
 
 //* operator multiply matrix  with scalar m*c
 Matrix Matrix::operator*(float c) const {

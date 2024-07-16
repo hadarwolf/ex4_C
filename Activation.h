@@ -8,8 +8,8 @@
 // Insert Activation namespace here...
 typedef Matrix (*af)(Matrix&);
 namespace activation {
-    Matrix relu(Matrix& m);
-    Matrix softmax(Matrix& m);
+    Matrix relu(const Matrix& m);
+    Matrix softmax(const Matrix& m);
 }
 
 
