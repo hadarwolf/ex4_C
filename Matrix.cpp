@@ -270,7 +270,7 @@ Matrix operator*(const Matrix& a, const Matrix& b) {
     // Perform matrix multiplication
     for (int i = 0; i < a.get_rows(); ++i) {
         for (int j = 0; j < b.get_cols(); ++j) {
-            float sum = 0.0f;
+            float sum = ZERO_FLOAT;
             for (int k = 0; k < a.get_cols(); ++k) {
                 sum += a(i, k) * b(k, j);
             }
