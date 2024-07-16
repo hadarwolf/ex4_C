@@ -278,6 +278,7 @@ float& Matrix::operator()(int row, int col) {
     }
     return vec[row * _col + col];
 }
+//fsafsf
 // Output operator for easy printing of matrices
 std::ostream& operator<<(std::ostream& os, const Matrix& matrix) {
     for (int i = 0; i < matrix._row; ++i) {
