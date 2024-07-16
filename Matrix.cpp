@@ -217,7 +217,7 @@ Matrix& Matrix::operator=(const Matrix& other) {
     }
     return *this;
 }
-
+//
 //Matrix Matrix::operator*(const Matrix &rhs) const
 // {
 //     if(_col != rhs._row)
@@ -238,21 +238,44 @@ Matrix& Matrix::operator=(const Matrix& other) {
 //     }
 //     return new_mat;
 // }
-//
+
 //* operator multiply matrix a*b
+//Matrix operator*(const Matrix& a, const Matrix& b) {
+//    // Check if dimensions match
+//    if ( b.get_rows() != a.get_cols() ) {
+//        throw std::invalid_argument("Matrix dimensions must match "
+//                                    "for addition.");
+//    }
+//
+//    // Create a new matrix to store the result
+//    Matrix result(a.get_rows(), b.get_cols());
+//
+//    // Perform element-wise addition
+//    for (int i = 0; i < result.get_rows() * result.get_cols(); ++i) {
+//        result.vec[i] = a.vec[i] * b.vec[i];
+//    }
+//
+//    return result;
+//}
+
 Matrix operator*(const Matrix& a, const Matrix& b) {
-    // Check if dimensions match
-    if ( b.get_rows() != a.get_cols() ) {
-        throw std::invalid_argument("Matrix dimensions must match "
-                                    "for addition.");
+    // Check if dimensions match for matrix multiplication
+    if (a.get_cols() != b.get_rows()) {
+        throw std::invalid_argument("Matrix dimensions must match for multiplication.");
     }
 
     // Create a new matrix to store the result
     Matrix result(a.get_rows(), b.get_cols());
 
-    // Perform element-wise addition
-    for (int i = 0; i < result.get_rows() * result.get_cols(); ++i) {
-        result.vec[i] = a.vec[i] * b.vec[i];
+    // Perform matrix multiplication
+    for (int i = 0; i < a.get_rows(); ++i) {
+        for (int j = 0; j < b.get_cols(); ++j) {
+            float sum = 0.0f;
+            for (int k = 0; k < a.get_cols(); ++k) {
+                sum += a(i, k) * b(k, j);
+            }
+            result(i, j) = sum;
+        }
     }
 
     return result;
