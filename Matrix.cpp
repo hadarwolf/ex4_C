@@ -267,7 +267,7 @@ Matrix operator*(const Matrix& a, const Matrix& b) {
     // Create a new matrix to store the result
     Matrix result(a.get_rows(), b.get_cols());
 
-    // Perform matrix multiplication
+    // Perform matrix multiplicatio
     for (int i = 0; i < a.get_rows(); ++i) {
         for (int j = 0; j < b.get_cols(); ++j) {
             float sum = ZERO_FLOAT;
