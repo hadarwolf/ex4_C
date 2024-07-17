@@ -5,6 +5,10 @@
 #include <iostream>
 #include <stdexcept>
 #include <cmath>
+#include <iostream>
+#include <sstream>
+#include <stdexcept>
+#include <cstring>
 #define ZERO_FLOAT 0.0f
 #define ABS 0.001
 Matrix::Matrix(int rows, int cols):_row(rows), _col(cols){
@@ -379,8 +383,33 @@ std::ostream& operator<<(std::ostream& os, const Matrix& matrix) {
 
 //sfsdfsadf
 
+//std::istream& operator>>(std::istream& is, Matrix& matrix) {
+//    // Read matrix elements directly as binary data
+//    is.read(reinterpret_cast<char*>(&matrix.vec[0]), matrix._row * matrix._col * sizeof(float));
+//    return is;
+//}
+
 std::istream& operator>>(std::istream& is, Matrix& matrix) {
-    // Read matrix elements directly as binary data
-    is.read(reinterpret_cast<char*>(&matrix.vec[0]), matrix._row * matrix._col * sizeof(float));
+    // Calculate the expected size in bytes
+    std::streamsize expected_size = matrix._row * matrix._col * sizeof(float);
+
+    // Allocate a temporary buffer
+    char* buffer = new char[expected_size];
+
+    // Read the data into the temporary buffer
+    is.read(buffer, expected_size);
+
+    // Check if the actual read size matches the expected size
+    if (is.gcount() != expected_size) {
+        delete[] buffer;
+        throw std::runtime_error("Matrix dimensions do not match the input data size.");
+    }
+
+    // Copy the data from the buffer to the matrix
+    std::memcpy(matrix.vec, buffer, expected_size);
+
+    // Clean up the temporary buffer
+    delete[] buffer;
+
     return is;
 }
