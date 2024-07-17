@@ -328,7 +328,7 @@ float& Matrix::operator()(int row, int col) {
     if (row < 0 || row >= _row || col < 0 || col >= _col) {
         throw std::out_of_range("Matrix indices out of range.");
     }
-    return vec[row * _col + col];
+    return vec[(row * _col) + col];
 }
 
 float Matrix::operator()(int row, int col) const
@@ -336,7 +336,7 @@ float Matrix::operator()(int row, int col) const
     if(row < 0 || row >= _row || col<0 || col>= _col)
      {
      throw std::exception();}
-    return vec[row * _col + col];}
+    return vec[(row * _col) + col];}
 
 //fsa
 // Output operator for easy printing of matrices
@@ -361,18 +361,26 @@ std::ostream& operator<<(std::ostream& os, const Matrix& matrix) {
 //}
 
 // Input streaming operator>>
+//std::istream& operator>>(std::istream& is, Matrix& matrix) {
+//    // Read dimensions
+//    int rows, cols;
+//    is >> rows >> cols;
+//
+//    // Allocate memory for the matrix
+//    matrix = Matrix(rows, cols);
+//
+//    // Read matrix elements
+//    for (int i = 0; i < rows * cols; ++i) {
+//        is >> matrix.vec[i];
+//    }
+//
+//    return is;
+//}
+
+//s
+
 std::istream& operator>>(std::istream& is, Matrix& matrix) {
-    // Read dimensions
-    int rows, cols;
-    is >> rows >> cols;
-
-    // Allocate memory for the matrix
-    matrix = Matrix(rows, cols);
-
-    // Read matrix elements
-    for (int i = 0; i < rows * cols; ++i) {
-        is >> matrix.vec[i];
-    }
-
+    // Read matrix elements directly as binary data
+    is.read(reinterpret_cast<char*>(&matrix.vec[0]), matrix._row * matrix._col * sizeof(float));
     return is;
 }
