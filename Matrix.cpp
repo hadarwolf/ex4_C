@@ -221,46 +221,7 @@ Matrix& Matrix::operator=(const Matrix& other) {
     }
     return *this;
 }
-//
-//Matrix Matrix::operator*(const Matrix &rhs) const
-// {
-//     if(_col != rhs._row)
-//     {
-//     throw std::exception();
-//     }
-//     Matrix new_mat(_row, rhs._col);
-//     for (int r=0; r<_row; ++r)
-//     {
-//        for (int c=0; c<rhs._col; ++c)
-//        {
-//        new_mat.vec[r*_row +c] = 0;
-//            for (int i=0; i<_col; ++i)
-//            {
-//            new_mat.vec[r*_row +c] += vec[r*_row +i] * rhs.vec[r*_row +c];
-//        }
-//     }
-//     }
-//     return new_mat;
-// }
 
-//* operator multiply matrix a*b
-//Matrix operator*(const Matrix& a, const Matrix& b) {
-//    // Check if dimensions match
-//    if ( b.get_rows() != a.get_cols() ) {
-//        throw std::invalid_argument("Matrix dimensions must match "
-//                                    "for addition.");
-//    }
-//
-//    // Create a new matrix to store the result
-//    Matrix result(a.get_rows(), b.get_cols());
-//
-//    // Perform element-wise addition
-//    for (int i = 0; i < result.get_rows() * result.get_cols(); ++i) {
-//        result.vec[i] = a.vec[i] * b.vec[i];
-//    }
-//
-//    return result;
-//}
 
 Matrix operator*(const Matrix& a, const Matrix& b) {
     // Check if dimensions match for matrix multiplication
@@ -353,41 +314,7 @@ std::ostream& operator<<(std::ostream& os, const Matrix& matrix) {
     }
     return os;
 }
-// Output operator for easy printing of matrices
-//std::ostream& operator<<(std::ostream& os, const Matrix& matrix) {
-//    for (int i = 0; i < matrix.get_rows(); ++i) {
-//        for (int j = 0; j < matrix.get_cols(); ++j) {
-//            os << matrix(i, j) << " ";
-//        }
-//        os << std::endl;
-//    }
-//    return os;
-//}
 
-// Input streaming operator>>
-//std::istream& operator>>(std::istream& is, Matrix& matrix) {
-//    // Read dimensions
-//    int rows, cols;
-//    is >> rows >> cols;
-//
-//    // Allocate memory for the matrix
-//    matrix = Matrix(rows, cols);
-//
-//    // Read matrix elements
-//    for (int i = 0; i < rows * cols; ++i) {
-//        is >> matrix.vec[i];
-//    }
-//
-//    return is;
-//}
-
-//sfsdfsadfsgfs
-
-//std::istream& operator>>(std::istream& is, Matrix& matrix) {
-//    // Read matrix elements directly as binary data
-//    is.read(reinterpret_cast<char*>(&matrix.vec[0]), matrix._row * matrix._col * sizeof(float));
-//    return is;
-//}
 
 std::istream& operator>>(std::istream& is, Matrix& matrix) {
     // Calculate the expected size in bytes
