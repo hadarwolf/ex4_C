@@ -325,7 +325,7 @@ std::istream& operator>>(std::istream& is, Matrix& matrix) {
 
     // Read the data into the temporary buffer
     is.read(buffer, expected_size);
-
+c
     // Check if the actual read size matches the expected size
     if (is.gcount() != expected_size) {
         delete[] buffer;
